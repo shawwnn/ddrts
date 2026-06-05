@@ -1,5 +1,3 @@
-Here is the content converted into a clean, professionally formatted `README.md` file. It includes a standard GitHub layout with badging, structured typography, code blocks, and clear visual hierarchy so it looks great on a repository or portfolio.
-
 ```markdown
 # DDRTS (Document Distribution & Routing Tracking System)
 
@@ -130,3 +128,7 @@ The system is built around three core models using the **Service Layer Pattern**
 * **Bulletproof Integrity:** Transaction-safe operations with an unalterable audit trail.
 * **Modern UX:** Fast, real-time UI interactions using modern AJAX architectures.
 
+
+```
+
+```

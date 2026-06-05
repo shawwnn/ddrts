@@ -13,14 +13,6 @@ def route_document(document_id, from_dept, to_dept, user, remarks=""):
 
         doc = Document.objects.select_for_update().get(id=document_id)
 
-        # SAFETY CHECK 1: ownership
-        # if doc.current_department != from_dept:
-        #     raise Exception("Unauthorized routing attempt")
-
-        # SAFETY CHECK 2: cannot route to same department
-        # if from_dept == to_dept:
-        #     raise Exception("Cannot route to same department")
-
         RoutingHistory.objects.create(
             document=doc,
             from_department=from_dept,
@@ -82,14 +74,6 @@ def reject_document(document_id, user, remarks="No documents received"):
             document=doc
         ).order_by('-id').first()
 
-        # TESTDEBUG
-        # print("DOC ID:", document_id)
-        # print("LAST ROUTE:", last_route)
-        # print("LAST ACTION:", getattr(last_route, "action", None))
-        # print("TO DEPT:", getattr(last_route, "to_department", None))
-        # print("USER DEPT:", user.profile.department)
-        # print("DOC CURRENT:", doc.current_department)
-
         # SAFETY CHECK 1: must have history
         if not last_route:
             raise Exception("No routing history found")
@@ -101,10 +85,6 @@ def reject_document(document_id, user, remarks="No documents received"):
         # SAFETY CHECK 3: must be for this department
         if last_route.to_department != user.profile.department:
             raise Exception("Document not routed to this department")
-
-        # SAFETY CHECK 4: cannot reject already processed docs
-        # if doc.current_department != user.profile.department:
-        #     raise Exception("Document already processed")
 
         RoutingHistory.objects.create(
             document=doc,
