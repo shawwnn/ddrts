@@ -9,7 +9,7 @@
     <p class="text-muted">All routed documents to your department</p>
 </div>
 
-<!-- NEW DOCUMENT FORM -->
+{% comment %} <!-- NEW DOCUMENT FORM -->
 {% if user.is_authenticated %}
 <div class="card p-3 mb-3">
 
@@ -32,7 +32,7 @@
     </form>
 
 </div>
-{% endif %}
+{% endif %} {% endcomment %}
 
 <!-- DOCUMENT LIST (INBOX TABLE STYLE LATER) -->
 <div class="card p-2">

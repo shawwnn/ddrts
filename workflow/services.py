@@ -7,27 +7,6 @@ from django.contrib.auth.models import User
 from django.db.models import OuterRef, Subquery
 from django.db.models.functions import Coalesce
 
-# def create_and_route_document(user, title, from_dept, to_dept):
-#     doc = Document.objects.create(
-#         title=title,
-#         created_by=user,
-#         current_department=from_dept
-#     )
-
-#     RoutingHistory.objects.create(
-#         document=doc,
-#         from_department=from_dept,
-#         to_department=to_dept,
-#         action="route",
-#         performed_by=user,
-#         remarks="FAA"
-#     )
-
-#     doc.current_department = to_dept
-#     doc.save()
-
-#     return doc
-
 
 def route_document(document_id, from_dept, to_dept, user, remarks=""):
     with transaction.atomic():

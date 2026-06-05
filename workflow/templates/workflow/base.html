@@ -26,24 +26,18 @@
             </h1>
 
             <div class="navbar-nav">
-                <a class="nav-link" href="#">
-                    logo Dashboard
-                </a>
-                <a class="nav-link" href="#">
-                    logo Create Document
-                </a>
                 <a class="nav-link" href="{% url 'index' %}">
-                    maillogo Inbox
+                    {% comment %} maillogo  {% endcomment %}
+                    Inbox
                 </a>
                 <a class="nav-link" href="{% url 'pending_actions' %}">
-                    downllogo Pending Actions
+                    {% comment %} downllogo  {% endcomment %}
+                    Pending Actions
                 </a>
 
                 <a class="nav-link" href="{% url 'sent_documents' %}">
-                    uplogo Sent
-                </a>
-                <a class="nav-link" href="#">
-                    logo Search
+                    {% comment %} uplogo  {% endcomment %}
+                    Sent
                 </a>
             </div>
 
