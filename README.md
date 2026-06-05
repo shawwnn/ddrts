@@ -1,4 +1,3 @@
-```markdown
 # DDRTS (Document Distribution & Routing Tracking System)
 
 [![Django Version](https://img.shields.io/badge/Backend-Django%20%2F%20Python-green.svg)](https://docs.djangoproject.com/)
@@ -127,8 +126,3 @@ The system is built around three core models using the **Service Layer Pattern**
 * **Enterprise-Style Workflow:** Simulates complex, real-world multi-department routing.
 * **Bulletproof Integrity:** Transaction-safe operations with an unalterable audit trail.
 * **Modern UX:** Fast, real-time UI interactions using modern AJAX architectures.
-
-
-```
-
-```
